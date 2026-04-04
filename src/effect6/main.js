@@ -47,10 +47,14 @@ const updatePointer = (event) => {
 const resetPointer = () => {
     pointer.set(9999, 9999);
 };
+window.addEventListener('pointerdown', updatePointer);
 window.addEventListener('pointermove', updatePointer);
 window.addEventListener('pointerup', resetPointer);
 window.addEventListener('pointercancel', resetPointer);
 window.addEventListener('pointerleave', resetPointer);
+window.addEventListener('touchstart', updatePointer, { passive: true });
+window.addEventListener('touchmove', updatePointer, { passive: true });
+window.addEventListener('touchend', resetPointer);
 // PlaneとTexture設定
 const plane = new THREE.Mesh(
     new THREE.PlaneGeometry(1, 1),

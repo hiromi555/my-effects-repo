@@ -30,4 +30,7 @@ void main() {
     vColor = textureColor.rgb;
     gl_PointSize = 0.002 * intensity * uResolution.y;
     gl_PointSize *= (1.0 / -viewPosition.z);
+    if(gl_PointSize < 0.3) {
+        gl_Position = vec4(9999.9, 9999.9, 9999.9, 1.0);
+    }
 }
