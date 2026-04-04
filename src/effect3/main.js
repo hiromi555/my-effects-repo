@@ -59,20 +59,22 @@ const fireworkSettings = {
 
 let fireworks = [];
 let fireworkIndex = 0;
+const PARTICLE_SCALE = 0.6;
 const sketch = (p) => {
       p.setup = () => {
         p.createCanvas(p.windowWidth, p.windowHeight).parent('myeffect-webgl');
-        p.frameRate(30);
+        p.frameRate(60);
         p.colorMode(p.HSB, 360, 100, 100, 255);
         const canvasElement = p.canvas;
         canvasElement.addEventListener('click', handleMouseClick);
         canvasElement.addEventListener('touchend', handleTouchEnd);
       };
       p.draw = () => {
+            const dt = Math.min(p.deltaTime / (1000 / 30), 2.5);
             p.background(0, 0, 0, 255);
-            for (let i = 0; i < fireworks.length; i++) {
-            fireworks[i].update();
-            fireworks[i].display();
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                fireworks[i].update(dt);
+                fireworks[i].display();
                 if (fireworks[i].done()) {
                     fireworks.splice(i, 1);
                 }
@@ -81,7 +83,10 @@ const sketch = (p) => {
       p.windowResized = () => {
         p.resizeCanvas(p.windowWidth * 0.95, p.windowHeight * 0.95);
       };
+      let lastFireworkTime = -Infinity;
       const createFirework = (p, x, y) => {
+        if (p.millis() - lastFireworkTime < 400) return;
+        lastFireworkTime = p.millis();
         fireworks.length = 0;
         const fireworkClass = fireworkList[fireworkIndex];
         fireworks.push(new fireworkClass(p, x, y));
@@ -110,8 +115,7 @@ class Particle {
     this.hue = hue;
     this.p = p;
     this.position = exploded ? p.createVector(x, y) : p.createVector(x, p.height);
-    this.acceleration = p.createVector(0, 0);
-    this.gravity = this.p.createVector(0, INITIAL_GRAVITY);
+    this.gravity = p.createVector(0, exploded ? settings.gravity : INITIAL_GRAVITY);
     this.targetY = y;
     this.lifespan = 255;
     this.exploded = exploded;
@@ -130,21 +134,17 @@ class Particle {
     setExplodedVelocity() {
     this.velocity = velocityFunctions[this.settings.velocityType](this.p, ...this.settings.velocityRange);
     }
-    update(j) {
-    this.acceleration.add(this.gravity);
-    this.velocity.add(this.acceleration);
-    this.position.add(this.velocity);
-    this.acceleration.mult(0);
+    update(j, dt = 1) {
+    this.velocity.x += this.gravity.x * dt;
+    this.velocity.y += this.gravity.y * dt;
+    this.position.x += this.velocity.x * dt;
+    this.position.y += this.velocity.y * dt;
         if (this.exploded) {
             this.hasUpdated = true;
-            this.lifespan -= this.settings.lifespanDecrement;
-            this.velocity.mult(this.settings.velocityMultiplier)
-            this.gravity = this.p.createVector(0, this.settings.gravity);
+            this.lifespan -= this.settings.lifespanDecrement * dt;
+            this.velocity.mult(Math.pow(this.settings.velocityMultiplier, dt));
             if (this.settings.finish && this.lifespan <= this.settings.finishThreshold && !this.hasFinished) {
                 this.finishLocation = this.position.copy();
-                // if(this.finishLocation && j % this.settings.finishCount === 0){
-                //  this.lifespan = 255
-                // }
              //ここを調整　 finishCountが1の時は90%に
                 if (this.finishLocation && j % this.settings.finishCount === 0) {
                      // 10%のパーティクルだけリセットをスキップ
@@ -196,8 +196,8 @@ class TrailParticle extends Particle {
         this.updateCounter = 0;
         exploded ? this.setExplodedVelocity() : this.setInitialVelocity();
     }
-    update(j) {
-        super.update(j);
+    update(j, dt = 1) {
+        super.update(j, dt);
         if (!this.finishLocation) {
             this.updateCounter++;
             if (this.exploded && this.updateCounter % this.settings.updateInterval === 0) {
@@ -255,7 +255,8 @@ class Firework {
         const randomHue = settings.randomHue ? Math.round(this.p.random(0, 36)) * 10 : null;
         const baseX = Math.min(Math.max(this.firework.position.x + positionOffsets.xOffset, 0), this.p.width);
         const baseY = Math.min(Math.max(this.firework.position.y + positionOffsets.yOffset, 0), this.p.height);
-        for (let i = 0; i < settings.count; i++) {
+        const count = Math.max(1, Math.round(settings.count * PARTICLE_SCALE));
+        for (let i = 0; i < count; i++) {
         const particleHue = settings.randomHue ? randomHue : this.p.random(settings.hueRange[0], settings.hueRange[1]);
         const particle = settings.trail ?
             new TrailParticle(this.p, baseX, baseY, true, particleHue, settings) :
@@ -264,9 +265,9 @@ class Firework {
         }
         this.particleGroups.push({ particles:particles });
     }
-    update() {
+    update(dt = 1) {
         if (!this.exploded) {
-            this.firework.update();
+            this.firework.update(0, dt);
             if (this.firework.velocity.y >= 0) {
                 this.exploded = true;
                 this.setupExplosions();
@@ -277,7 +278,7 @@ class Firework {
             let belowThresholdCount = 0;
             for (let j = particles.length - 1; j >= 0; j--) {
                 let particle = particles[j];
-                particle.update(j);
+                particle.update(j, dt);
                 if (particle.lifespanWatcher()) {
                     belowThresholdCount++;
                 }
