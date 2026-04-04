@@ -33,7 +33,7 @@ const velocityFunctions = {
 };
 const fireworkSettings = {
     threshold: 100,
-    count: 150,
+    count: 70,
     velocityType: 'circle',
     velocityRange: [1, 15],
     velocityMultiplier: 0.9,
@@ -59,7 +59,6 @@ const fireworkSettings = {
 
 let fireworks = [];
 let fireworkIndex = 0;
-const PARTICLE_SCALE = 0.6;
 const sketch = (p) => {
       p.setup = () => {
         p.createCanvas(p.windowWidth, p.windowHeight).parent('myeffect-webgl');
@@ -255,8 +254,7 @@ class Firework {
         const randomHue = settings.randomHue ? Math.round(this.p.random(0, 36)) * 10 : null;
         const baseX = Math.min(Math.max(this.firework.position.x + positionOffsets.xOffset, 0), this.p.width);
         const baseY = Math.min(Math.max(this.firework.position.y + positionOffsets.yOffset, 0), this.p.height);
-        const count = Math.max(1, Math.round(settings.count * PARTICLE_SCALE));
-        for (let i = 0; i < count; i++) {
+        for (let i = 0; i < settings.count; i++) {
         const particleHue = settings.randomHue ? randomHue : this.p.random(settings.hueRange[0], settings.hueRange[1]);
         const particle = settings.trail ?
             new TrailParticle(this.p, baseX, baseY, true, particleHue, settings) :
@@ -316,9 +314,9 @@ class Firework1 extends Firework {
     this.createParticles({ threshold: 250, velocityRange: [1, 12]}, {xOffset: this.xUnit*2, yOffset: this.yUnit});
     this.createParticles({ threshold: 250, velocityRange: [1, 12]}, {xOffset: -this.xUnit*2, yOffset: -this.yUnit*1.5});
     this.createParticles({ threshold: 200, velocityRange: [1, 12]}, {xOffset: this.xUnit, yOffset: -this.yUnit*2.5});
-    this.createParticles({ threshold: 250, count: 200, velocityRange: [1, 25], velocityMultiplier: 0.9, gravity: 0.01, randomHue:false, hueRange:[180, 220], saturation: 10, strokeWeightValue: 2.5, trail: true, historyLength: 20, updateInterval: 30});
-    this.createParticles({threshold:200, count:200, randomHue:false, hueRange:[10, 30], strokeWeightValue: 5.5 });
-    this.createParticles({velocityRange: [1, 25], count:300, randomHue:false, hueRange:[0, 40], saturation:50, finish:true, finishColor: false, finishHueRange: [0, 60]});
+    this.createParticles({ threshold: 250, count: 100, velocityRange: [1, 25], velocityMultiplier: 0.9, gravity: 0.01, randomHue:false, hueRange:[180, 220], saturation: 10, strokeWeightValue: 2.5, trail: true, historyLength: 20, updateInterval: 30});
+    this.createParticles({threshold:200, count:100, randomHue:false, hueRange:[10, 30], strokeWeightValue: 5.5 });
+    this.createParticles({velocityRange: [1, 25], count:130, randomHue:false, hueRange:[0, 40], saturation:50, finish:true, finishColor: false, finishHueRange: [0, 60]});
     }
 }
 
@@ -338,140 +336,140 @@ class Firework2 extends Firework {
 
 class Firework3 extends Firework {
     setupExplosions() {
-      this.createParticles({threshold:255, velocityRange: [0, 4],gravity: 0.01, count:50,randomHue:false, hueRange:[270, 330], saturation:60,strokeWeightValue:5,},{xOffset: -this.xUnit*2, yOffset: -this.yUnit });
-      this.createParticles({threshold:240, trail:true,velocityRange: [8, 9],gravity: 0.01, count:50,randomHue:false, hueRange:[270, 330], velocityMultiplier: 0.9,saturation:100},{xOffset: -this.xUnit*2, yOffset: -this.yUnit });
-      this.createParticles({threshold:250, velocityRange: [4, 7],gravity: 0.01, count:100,randomHue:false, hueRange:[270, 330], velocityMultiplier: 0.9,saturation:100,strokeWeightValue:6,},{xOffset: -this.xUnit*2, yOffset: -this.yUnit });
-      this.createParticles({threshold:255, velocityRange: [0, 4], gravity: 0.01,count:50, randomHue:false, hueRange:[180, 220],saturation:60,strokeWeightValue:5,},{xOffset: this.xUnit*2, yOffset: this.yUnit });
-      this.createParticles({threshold:240,  trail:true,velocityRange: [8, 9], gravity: 0.01, count:50, randomHue:false, hueRange:[180, 220],velocityMultiplier: 0.9,saturation:100},{xOffset: this.xUnit*2, yOffset: this.yUnit });
-      this.createParticles({threshold:250, velocityRange: [4, 7], gravity: 0.01, count:100, randomHue:false, hueRange:[180, 220],velocityMultiplier: 0.9,saturation:100,strokeWeightValue:6,},{xOffset: this.xUnit*2, yOffset: this.yUnit });
-      this.createParticles({threshold:250, velocityRange: [13, 20],lifespanDecrement:4, gravity: 0.01, count:100,trail:true,historyLength:10, updateInterval:30, randomHue:false, hueRange:[270, 330], saturation:10},{xOffset: -this.xUnit*2, yOffset: -this.yUnit });
+      this.createParticles({threshold:255, velocityRange: [0, 4],gravity: 0.01, count:35,randomHue:false, hueRange:[270, 330], saturation:60,strokeWeightValue:5,},{xOffset: -this.xUnit*2, yOffset: -this.yUnit });
+      this.createParticles({threshold:240, trail:true,velocityRange: [8, 9],gravity: 0.01, count:35,randomHue:false, hueRange:[270, 330], velocityMultiplier: 0.9,saturation:100},{xOffset: -this.xUnit*2, yOffset: -this.yUnit });
+      this.createParticles({threshold:250, velocityRange: [4, 7],gravity: 0.01, count:60,randomHue:false, hueRange:[270, 330], velocityMultiplier: 0.9,saturation:100,strokeWeightValue:6,},{xOffset: -this.xUnit*2, yOffset: -this.yUnit });
+      this.createParticles({threshold:255, velocityRange: [0, 4], gravity: 0.01,count:35, randomHue:false, hueRange:[180, 220],saturation:60,strokeWeightValue:5,},{xOffset: this.xUnit*2, yOffset: this.yUnit });
+      this.createParticles({threshold:240,  trail:true,velocityRange: [8, 9], gravity: 0.01, count:35, randomHue:false, hueRange:[180, 220],velocityMultiplier: 0.9,saturation:100},{xOffset: this.xUnit*2, yOffset: this.yUnit });
+      this.createParticles({threshold:250, velocityRange: [4, 7], gravity: 0.01, count:60, randomHue:false, hueRange:[180, 220],velocityMultiplier: 0.9,saturation:100,strokeWeightValue:6,},{xOffset: this.xUnit*2, yOffset: this.yUnit });
+      this.createParticles({threshold:250, velocityRange: [13, 20],lifespanDecrement:4, gravity: 0.01, count:60,trail:true,historyLength:10, updateInterval:30, randomHue:false, hueRange:[270, 330], saturation:10},{xOffset: -this.xUnit*2, yOffset: -this.yUnit });
       this.createParticles({threshold:230, velocityRange: [0, 15], gravity: 0.01, randomHue:false, hueRange:[270, 330], saturation:10, finish:true, finishColor:false},{xOffset: -this.xUnit*2, yOffset: -this.yUnit });
-      this.createParticles({threshold:250, velocityRange: [13, 20],lifespanDecrement:4, gravity: 0.01, count:100, trail:true, historyLength:10, updateInterval:30, randomHue:false, hueRange:[180, 220], saturation:10},{xOffset: this.xUnit*2, yOffset: this.yUnit });
+      this.createParticles({threshold:250, velocityRange: [13, 20],lifespanDecrement:4, gravity: 0.01, count:60, trail:true, historyLength:10, updateInterval:30, randomHue:false, hueRange:[180, 220], saturation:10},{xOffset: this.xUnit*2, yOffset: this.yUnit });
       this.createParticles({threshold:250, velocityRange: [0, 15], gravity: 0.01, randomHue:false, hueRange:[180, 220], saturation:10,finish:true, finishColor:false},{xOffset: this.xUnit*2, yOffset: this.yUnit });
-      this.createParticles( {threshold:230, velocityRange: [28, 32],velocityMultiplier: 0.87, lifespanDecrement:6,  count:100,trail:true, updateInterval:30, randomHue:false, hueRange:[270, 330], saturation:10},{xOffset: -this.xUnit*2, yOffset: -this.yUnit });
-      this.createParticles( {velocityRange: [28, 32], velocityMultiplier: 0.87, lifespanDecrement:6,  count:100,trail:true, updateInterval:30, randomHue:false, hueRange:[180, 220], saturation:10},{xOffset: this.xUnit*2, yOffset: this.yUnit });
+      this.createParticles( {threshold:230, velocityRange: [28, 32],velocityMultiplier: 0.87, lifespanDecrement:6,  count:60,trail:true, updateInterval:30, randomHue:false, hueRange:[270, 330], saturation:10},{xOffset: -this.xUnit*2, yOffset: -this.yUnit });
+      this.createParticles( {velocityRange: [28, 32], velocityMultiplier: 0.87, lifespanDecrement:6,  count:60,trail:true, updateInterval:30, randomHue:false, hueRange:[180, 220], saturation:10},{xOffset: this.xUnit*2, yOffset: this.yUnit });
     }
 }
 
 class Firework4 extends Firework {
     setupExplosions() {
-     this.createParticles({threshold:240,lifespanDecrement:2, trail:true, historyLength:15,updateInterval:30, count:25, velocityRange: [1, 3], velocityMultiplier: 0.97,gravity: 0.3, randomHue:false, hueRange:[30, 60], saturation:20, strokeWeightValue:2.5});
-     this.createParticles({threshold:240,lifespanDecrement:2, trail:true, historyLength:15,updateInterval:30, count:25, velocityRange: [1, 3], velocityMultiplier: 0.97,gravity: 0.3, randomHue:false, hueRange:[30, 60], saturation:20, strokeWeightValue:2.5},{xOffset: -this.xUnit, yOffset: -this.yUnit*0.4 });
-     this.createParticles({threshold:240,lifespanDecrement:2, trail:true, historyLength:15,updateInterval:30, count:25, velocityRange: [1, 3], velocityMultiplier: 0.97,gravity: 0.3, randomHue:false, hueRange:[30, 60], saturation:20, strokeWeightValue:2.5},{xOffset: this.xUnit, yOffset: -this.yUnit*0.8 });
-     this.createParticles({threshold:240,lifespanDecrement:2, trail:true, historyLength:15,updateInterval:30, count:25, velocityRange: [1, 3], velocityMultiplier: 0.97,gravity: 0.3, randomHue:false, hueRange:[30, 60], saturation:20, strokeWeightValue:2.5},{xOffset: -this.xUnit*0.5, yOffset:-this.yUnit*1.2 });
-     this.createParticles({threshold:150,lifespanDecrement:2, trail:true, historyLength:15,updateInterval:30, count:25, velocityRange: [1, 3], velocityMultiplier: 0.97,gravity: 0.3, randomHue:false, hueRange:[30, 60], saturation:20, strokeWeightValue:2.5},{xOffset:this.xUnit*0.3, yOffset: -this.yUnit*1.6});
-     this.createParticles({threshold:250,trail:true, historyLength:30,updateInterval:60, count:200, velocityRange: [5, 55], velocityMultiplier: 0.83,gravity: 0.35, randomHue:false, hueRange:[30, 60], saturation:30},{xOffset: 0, yOffset: this.yUnit*0});
+     this.createParticles({threshold:240,lifespanDecrement:2, trail:true, historyLength:15,updateInterval:30, count:15, velocityRange: [1, 3], velocityMultiplier: 0.97,gravity: 0.3, randomHue:false, hueRange:[30, 60], saturation:20, strokeWeightValue:2.5});
+     this.createParticles({threshold:240,lifespanDecrement:2, trail:true, historyLength:15,updateInterval:30, count:15, velocityRange: [1, 3], velocityMultiplier: 0.97,gravity: 0.3, randomHue:false, hueRange:[30, 60], saturation:20, strokeWeightValue:2.5},{xOffset: -this.xUnit, yOffset: -this.yUnit*0.4 });
+     this.createParticles({threshold:240,lifespanDecrement:2, trail:true, historyLength:15,updateInterval:30, count:15, velocityRange: [1, 3], velocityMultiplier: 0.97,gravity: 0.3, randomHue:false, hueRange:[30, 60], saturation:20, strokeWeightValue:2.5},{xOffset: this.xUnit, yOffset: -this.yUnit*0.8 });
+     this.createParticles({threshold:240,lifespanDecrement:2, trail:true, historyLength:15,updateInterval:30, count:15, velocityRange: [1, 3], velocityMultiplier: 0.97,gravity: 0.3, randomHue:false, hueRange:[30, 60], saturation:20, strokeWeightValue:2.5},{xOffset: -this.xUnit*0.5, yOffset:-this.yUnit*1.2 });
+     this.createParticles({threshold:150,lifespanDecrement:2, trail:true, historyLength:15,updateInterval:30, count:15, velocityRange: [1, 3], velocityMultiplier: 0.97,gravity: 0.3, randomHue:false, hueRange:[30, 60], saturation:20, strokeWeightValue:2.5},{xOffset:this.xUnit*0.3, yOffset: -this.yUnit*1.6});
+     this.createParticles({threshold:250,trail:true, historyLength:30,updateInterval:60, count:100, velocityRange: [5, 55], velocityMultiplier: 0.83,gravity: 0.35, randomHue:false, hueRange:[30, 60], saturation:30},{xOffset: 0, yOffset: this.yUnit*0});
      this.createParticles({velocityRange: [1, 40], randomHue:false, hueRange:[30, 55], saturation:30, strokeWeightValue:3, finish:true, finishThreshold:80,finishColor:false, finishHueRange:[0,80],finishCount: 1, finishStrokeWeightValue:2.5},{xOffset: 0, yOffset: this.yUnit*2});
     }
 }
 
 class Firework5 extends Firework {
     setupExplosions() {
-        this.createParticles({threshold:240,count:100, velocityRange: [4,6], randomHue:false, hueRange:[220, 240]},{xOffset: -140, yOffset: -this.yUnit*0.3});
-        this.createParticles({threshold:240,count:100, velocityRange: [4,6], randomHue:false, hueRange:[40, 60]},{xOffset: -70, yOffset: this.yUnit*0.3});
-        this.createParticles({threshold:240,count:100, velocityRange: [4,6], randomHue:false, saturation:0, brightness:50},{xOffset: 0, yOffset:  -this.yUnit*0.3});
-        this.createParticles({threshold:240,count:100, velocityRange: [4,6], randomHue:false, hueRange:[130, 150]},{xOffset: 70, yOffset: this.yUnit*0.3});
-        this.createParticles({threshold:200,count:100, velocityRange: [4,6], randomHue:false, hueRange:[0, 20]},{xOffset: 140, yOffset: -this.yUnit*0.3});
-        this.createParticles({threshold:250,count:200,velocityRange: [22, 23]});
-        this.createParticles({threshold:230,count:200,velocityType:'heart',velocityRange: [1.0,1.1], randomHue:false, hueRange:[300, 350], saturation:10,});
-        this.createParticles({count:200,trail:true, lifespanDecrement:5,velocityType:'heart',velocityRange: [1,1],randomHue:false,hueRange:[330, 350], saturation:60, brightness:70, strokeWeightValue:2.5});
+        this.createParticles({threshold:240,count:55, velocityRange: [4,6], randomHue:false, hueRange:[220, 240]},{xOffset: -140, yOffset: -this.yUnit*0.3});
+        this.createParticles({threshold:240,count:55, velocityRange: [4,6], randomHue:false, hueRange:[40, 60]},{xOffset: -70, yOffset: this.yUnit*0.3});
+        this.createParticles({threshold:240,count:55, velocityRange: [4,6], randomHue:false, saturation:0, brightness:50},{xOffset: 0, yOffset:  -this.yUnit*0.3});
+        this.createParticles({threshold:240,count:55, velocityRange: [4,6], randomHue:false, hueRange:[130, 150]},{xOffset: 70, yOffset: this.yUnit*0.3});
+        this.createParticles({threshold:200,count:55, velocityRange: [4,6], randomHue:false, hueRange:[0, 20]},{xOffset: 140, yOffset: -this.yUnit*0.3});
+        this.createParticles({threshold:250,count:100,velocityRange: [22, 23]});
+        this.createParticles({threshold:230,count:100,velocityType:'heart',velocityRange: [1.0,1.1], randomHue:false, hueRange:[300, 350], saturation:10,});
+        this.createParticles({count:100,trail:true, lifespanDecrement:5,velocityType:'heart',velocityRange: [1,1],randomHue:false,hueRange:[330, 350], saturation:60, brightness:70, strokeWeightValue:2.5});
     }
 }
 
 class Firework6 extends Firework {
     setupExplosions() {
-      this.createParticles({threshold:255,count:50,gravity:0.01,lifespanDecrement:4,velocityRange: [0,2], randomHue:false, hueRange:[130, 150]});
-      this.createParticles({threshold:250,count:50,gravity:0.01,lifespanDecrement:4,velocityRange: [2,2], randomHue:false, hueRange:[130, 150]});
-      this.createParticles({threshold:255,count:100,gravity:0.01,lifespanDecrement:4,velocityRange: [2,3], randomHue:false, hueRange:[0, 30]});
-      this.createParticles({threshold:250,count:70,gravity:0.01,lifespanDecrement:4,velocityRange: [3,4], randomHue:false, hueRange:[0,30]});
-      this.createParticles({threshold:255,gravity:0.01,lifespanDecrement:4,velocityRange: [4,6], randomHue:false, hueRange:[30, 60]});
-      this.createParticles({threshold:250,count:100,gravity:0.01,lifespanDecrement:4,velocityRange: [6,7], randomHue:false, hueRange:[30,60]});
-      this.createParticles({threshold:255,gravity:0.01,lifespanDecrement:4,velocityRange: [7,9], randomHue:false, hueRange:[180, 220]});
-      this.createParticles({gravity:0.01,lifespanDecrement:4,velocityRange: [9,10], randomHue:false, hueRange:[180,220]});
-      this.createParticles({threshold:250,trail:true,updateInterval:20, gravity:0.01,lifespanDecrement:5,velocityRange: [10,21], randomHue:false, hueRange:[180,220],saturation:30, strokeWeightValue:2.5});
-      this.createParticles({threshold:150,conut:40,trail:true,updateInterval:20, gravity:0.01,lifespanDecrement:5,velocityRange: [20,22], randomHue:false, hueRange:[180,220],saturation:30, strokeWeightValue:2.5});
-      this.createParticles({threshold:255,gravity:0.01,count:300,lifespanDecrement:5,velocityRange: [1,22], randomHue:false, hueRange:[0, 30], saturation:100,strokeWeightValue:5});
-      this.createParticles({ gravity:0.01,count:100, lifespanDecrement:6,velocityRange: [22,23], randomHue:false, hueRange:[0, 30], saturation:100});
-       this.createParticles({threshold:255,count:200,gravity:0.01,velocityRange: [1,8], randomHue:false, hueRange:[180, 220], saturation:10});
-       this.createParticles({threshold:220,count:100, gravity:0.01,velocityRange: [8,9], randomHue:false, hueRange:[180, 220], saturation:10});
-       this.createParticles({threshold:255,count:300,gravity:0.01,lifespanDecrement:4,velocityRange: [1,20], randomHue:false, saturation:20,finish:true, finishColor:false, finishThreshold:10, finishCount:1});
-       this.createParticles({threshold:255,count:200,trail:true,updateInterval:20,gravity:0.01,lifespanDecrement:4,velocityRange: [10,25], randomHue:false,  saturation:20, strokeWeightValue:2.5});
-       this.createParticles({gravity:0.01,lifespanDecrement:4, velocityRange: [23,26], randomHue:false, hueRange:[280,320], brightness:40, finish:true, finishColor:false, finishHueRange:[0,60],finishStrokeWeightValue:5, finishThreshold:10});
+      this.createParticles({threshold:255,count:30,gravity:0.01,lifespanDecrement:4,velocityRange: [0,2], randomHue:false, hueRange:[130, 150]});
+      this.createParticles({threshold:250,count:30,gravity:0.01,lifespanDecrement:4,velocityRange: [2,2], randomHue:false, hueRange:[130, 150]});
+      this.createParticles({threshold:255,count:50,gravity:0.01,lifespanDecrement:4,velocityRange: [2,3], randomHue:false, hueRange:[0, 30]});
+      this.createParticles({threshold:250,count:40,gravity:0.01,lifespanDecrement:4,velocityRange: [3,4], randomHue:false, hueRange:[0,30]});
+      this.createParticles({threshold:255,count:40,gravity:0.01,lifespanDecrement:4,velocityRange: [4,6], randomHue:false, hueRange:[30, 60]});
+      this.createParticles({threshold:250,count:50,gravity:0.01,lifespanDecrement:4,velocityRange: [6,7], randomHue:false, hueRange:[30,60]});
+      this.createParticles({threshold:255,count:40,gravity:0.01,lifespanDecrement:4,velocityRange: [7,9], randomHue:false, hueRange:[180, 220]});
+      this.createParticles({count:40,gravity:0.01,lifespanDecrement:4,velocityRange: [9,10], randomHue:false, hueRange:[180,220]});
+      this.createParticles({threshold:250,count:40,trail:true,updateInterval:20, gravity:0.01,lifespanDecrement:5,velocityRange: [10,21], randomHue:false, hueRange:[180,220],saturation:30, strokeWeightValue:2.5});
+      this.createParticles({threshold:150,count:30,trail:true,updateInterval:20, gravity:0.01,lifespanDecrement:5,velocityRange: [20,22], randomHue:false, hueRange:[180,220],saturation:30, strokeWeightValue:2.5});
+      this.createParticles({threshold:255,gravity:0.01,count:80,lifespanDecrement:5,velocityRange: [1,22], randomHue:false, hueRange:[0, 30], saturation:100,strokeWeightValue:5});
+      this.createParticles({ gravity:0.01,count:50, lifespanDecrement:6,velocityRange: [22,23], randomHue:false, hueRange:[0, 30], saturation:100});
+       this.createParticles({threshold:255,count:65,gravity:0.01,velocityRange: [1,8], randomHue:false, hueRange:[180, 220], saturation:10});
+       this.createParticles({threshold:220,count:40, gravity:0.01,velocityRange: [8,9], randomHue:false, hueRange:[180, 220], saturation:10});
+       this.createParticles({threshold:255,count:65,gravity:0.01,lifespanDecrement:4,velocityRange: [1,20], randomHue:false, saturation:20,finish:true, finishColor:false, finishThreshold:10, finishCount:1});
+       this.createParticles({threshold:255,count:65,trail:true,updateInterval:20,gravity:0.01,lifespanDecrement:4,velocityRange: [10,25], randomHue:false,  saturation:20, strokeWeightValue:2.5});
+       this.createParticles({count:40,gravity:0.01,lifespanDecrement:4, velocityRange: [23,26], randomHue:false, hueRange:[280,320], brightness:40, finish:true, finishColor:false, finishHueRange:[0,60],finishStrokeWeightValue:5, finishThreshold:10});
     }
 }
 
 class Firework7 extends Firework {
     setupExplosions() {
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: 0, yOffset: -this.yUnit*2.5});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit*0.25, yOffset: this.yUnit*0.5});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: this.xUnit*0.5, yOffset: -this.yUnit});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit, yOffset: this.yUnit});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  -this.xUnit*0.5, yOffset: -this.yUnit*1.5});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit*1.5, yOffset: -this.yUnit*2.5});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit*2.25, yOffset: -this.yUnit*1.25});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*0.25, yOffset: -this.yUnit*0.25});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*2.2, yOffset: -this.yUnit*0.5});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*1.5, yOffset:0});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*1.75, yOffset: -this.yUnit*1.95});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*1.5, yOffset:this.yUnit*1.75});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  -this.xUnit, yOffset: -this.yUnit});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  0, yOffset: this.yUnit*2.5});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*0.7, yOffset: -this.yUnit*2.5});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:-this.xUnit*1.8, yOffset: this.yUnit*2.6});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit*2.5, yOffset:-this.yUnit});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: - this.xUnit*1.8, yOffset: this.yUnit});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit*2.5, yOffset:this.yUnit*1.3});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: this.xUnit*0.7, yOffset: this.yUnit*0.7});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  -this.xUnit, yOffset: this.yUnit*1.5});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*0.1, yOffset: this.yUnit*1.5});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  -this.xUnit*1.5, yOffset: 0});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*1.5, yOffset:0});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  -this.xUnit*0.25, yOffset: this.yUnit*0.25});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*0.8, yOffset: this.yUnit*2.8});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*2.5, yOffset: -this.yUnit*0.5});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: 0, yOffset: -this.yUnit*2.5});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit*0.25, yOffset: this.yUnit*0.5});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: this.xUnit*0.5, yOffset: -this.yUnit});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit, yOffset: this.yUnit});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  -this.xUnit*0.5, yOffset: -this.yUnit*1.5});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit*1.5, yOffset: -this.yUnit*2.5});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit*2.25, yOffset: -this.yUnit*1.25});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*0.25, yOffset: -this.yUnit*0.25});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*2.2, yOffset: -this.yUnit*0.5});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*1.5, yOffset:0});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*1.75, yOffset: -this.yUnit*1.95});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*1.5, yOffset:this.yUnit*1.75});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  -this.xUnit, yOffset: -this.yUnit});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  0, yOffset: this.yUnit*2.5});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*0.7, yOffset: -this.yUnit*2.5});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:-this.xUnit*1.8, yOffset: this.yUnit*2.6});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit*2.5, yOffset:-this.yUnit});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: - this.xUnit*1.8, yOffset: this.yUnit});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit*2.5, yOffset:this.yUnit*1.3});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: this.xUnit*0.7, yOffset: this.yUnit*0.7});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  -this.xUnit, yOffset: this.yUnit*1.5});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*0.1, yOffset: this.yUnit*1.5});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  -this.xUnit*1.5, yOffset: 0});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*1.5, yOffset:0});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  -this.xUnit*0.25, yOffset: this.yUnit*0.25});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*0.8, yOffset: this.yUnit*2.8});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*2.5, yOffset: -this.yUnit*0.5});
 
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: 0, yOffset: -this.yUnit*2.5});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit*0.25, yOffset: this.yUnit*0.5});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: this.xUnit*0.5, yOffset: -this.yUnit});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit, yOffset: this.yUnit});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  -this.xUnit*0.5, yOffset: -this.yUnit*1.5});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit*1.5, yOffset: -this.yUnit*2.5});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit*2.25, yOffset: -this.yUnit*1.25});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*0.25, yOffset: -this.yUnit*0.25});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*2.2, yOffset: -this.yUnit*0.5});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*1.5, yOffset:0});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*1.75, yOffset: -this.yUnit*1.95});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: 0, yOffset: -this.yUnit*2.5});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit*0.25, yOffset: this.yUnit*0.5});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: this.xUnit*0.5, yOffset: -this.yUnit});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit, yOffset: this.yUnit});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  -this.xUnit*0.5, yOffset: -this.yUnit*1.5});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit*1.5, yOffset: -this.yUnit*2.5});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset: -this.xUnit*2.25, yOffset: -this.yUnit*1.25});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*0.25, yOffset: -this.yUnit*0.25});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*2.2, yOffset: -this.yUnit*0.5});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*1.5, yOffset:0});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5]},{xOffset:  this.xUnit*1.75, yOffset: -this.yUnit*1.95});
 
-        this.createParticles({threshold:255,gravity:0.01,count:300,velocityRange: [1,23], randomHue:false, hueRange:[0, 220], saturation:20,lifespanDecrement:4});
-        this.createParticles({threshold:250,gravity:0,trail:true, historyLength:30,updateInterval:60, count:200, lifespanDecrement:6,velocityRange: [5, 43], velocityMultiplier: 0.85, randomHue:false, hueRange:[0, 60], saturation:50, strokeWeightValue:4,finish:true, finishCount:1,finishThreshold:0, finishColor:false});
+        this.createParticles({threshold:255,gravity:0.01,count:150,velocityRange: [1,23], randomHue:false, hueRange:[0, 220], saturation:20,lifespanDecrement:4});
+        this.createParticles({threshold:250,gravity:0,trail:true, historyLength:30,updateInterval:60, count:100, lifespanDecrement:6,velocityRange: [5, 43], velocityMultiplier: 0.85, randomHue:false, hueRange:[0, 60], saturation:50, strokeWeightValue:4,finish:true, finishCount:1,finishThreshold:0, finishColor:false});
 
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: 0, yOffset: -this.yUnit*2.5});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: -this.xUnit*0.25, yOffset: this.yUnit*0.5});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: this.xUnit*0.5, yOffset: -this.yUnit});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: -this.xUnit, yOffset: this.yUnit});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  -this.xUnit*0.5, yOffset: -this.yUnit*1.5});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: -this.xUnit*1.5, yOffset: -this.yUnit*2.5});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: -this.xUnit*2.25, yOffset: -this.yUnit*1.25});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*0.25, yOffset: -this.yUnit*0.25});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*2.2, yOffset: -this.yUnit*0.5});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*1.5, yOffset:0});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*1.75, yOffset: -this.yUnit*1.95});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*1.5, yOffset:this.yUnit*1.75});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  -this.xUnit, yOffset: -this.yUnit});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  0, yOffset: this.yUnit*2.5});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*0.7, yOffset: -this.yUnit*2.5});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:-this.xUnit*1.8, yOffset: this.yUnit*2.6});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: -this.xUnit*2.5, yOffset:-this.yUnit});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: - this.xUnit*1.8, yOffset: this.yUnit});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: -this.xUnit*2.5, yOffset:this.yUnit*1.3});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: this.xUnit*0.7, yOffset: this.yUnit*0.7});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  -this.xUnit, yOffset: this.yUnit*1.5});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*0.1, yOffset: this.yUnit*1.5});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  -this.xUnit*1.5, yOffset: 0});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*1.5, yOffset:0});
-        this.createParticles({threshold:230, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  -this.xUnit*0.25, yOffset: this.yUnit*0.25});
-        this.createParticles({threshold:250, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*0.8, yOffset: this.yUnit*2.8});
-        this.createParticles({threshold:255, count:6, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*2.5, yOffset: -this.yUnit*0.5});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: 0, yOffset: -this.yUnit*2.5});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: -this.xUnit*0.25, yOffset: this.yUnit*0.5});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: this.xUnit*0.5, yOffset: -this.yUnit});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: -this.xUnit, yOffset: this.yUnit});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  -this.xUnit*0.5, yOffset: -this.yUnit*1.5});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: -this.xUnit*1.5, yOffset: -this.yUnit*2.5});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: -this.xUnit*2.25, yOffset: -this.yUnit*1.25});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*0.25, yOffset: -this.yUnit*0.25});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*2.2, yOffset: -this.yUnit*0.5});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*1.5, yOffset:0});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*1.75, yOffset: -this.yUnit*1.95});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*1.5, yOffset:this.yUnit*1.75});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  -this.xUnit, yOffset: -this.yUnit});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  0, yOffset: this.yUnit*2.5});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*0.7, yOffset: -this.yUnit*2.5});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:-this.xUnit*1.8, yOffset: this.yUnit*2.6});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: -this.xUnit*2.5, yOffset:-this.yUnit});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: - this.xUnit*1.8, yOffset: this.yUnit});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: -this.xUnit*2.5, yOffset:this.yUnit*1.3});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset: this.xUnit*0.7, yOffset: this.yUnit*0.7});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  -this.xUnit, yOffset: this.yUnit*1.5});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*0.1, yOffset: this.yUnit*1.5});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  -this.xUnit*1.5, yOffset: 0});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*1.5, yOffset:0});
+        this.createParticles({threshold:230, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  -this.xUnit*0.25, yOffset: this.yUnit*0.25});
+        this.createParticles({threshold:250, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*0.8, yOffset: this.yUnit*2.8});
+        this.createParticles({threshold:255, count:4, trail:true, updateInterval:30,lifespanDecrement:8, gravity:0,velocityRange: [2,5], saturation:40},{xOffset:  this.xUnit*2.5, yOffset: -this.yUnit*0.5});
     }
 
 }
