@@ -1,8 +1,8 @@
-import"./modulepreload-polyfill-B5Qt9EMX.js";import{S as v,a as f,V as m,P as u,b as d,c as h,W as p,C as w}from"./three.module-BS1B3NZB.js";import{s as g}from"./scrollObserver-BS9xrVi3.js";var x=`varying vec2 vUv;
+import"./modulepreload-polyfill-B5Qt9EMX.js";import{S as v,a as f,V as m,P as u,b as d,c as h,W as p,C as w}from"./three.module-BS1B3NZB.js";var x=`varying vec2 vUv;
 void main(){
     gl_Position = vec4(position, 1.0);
     vUv = uv;
-}`,y=`uniform vec2 uResolution;
+}`,g=`uniform vec2 uResolution;
 uniform float uTime;
 varying vec2 vUv;
 
@@ -76,4 +76,4 @@ void main() {
     vec4 finalcol = vec4(col, 0.4);
     finalcol = pow(finalcol, vec4(.4545));
     gl_FragColor = finalcol;
-}`;const T=g(".myeffect-target-class"),b=document.querySelector(".myeffect-webgl"),n={width:window.innerWidth,height:window.innerHeight},t=new v,o=new f({vertexShader:x,fragmentShader:y,uniforms:{uTime:{value:0},uResolution:{value:new m(n.width,n.height)}}}),R=new u(2,2),B=new d(R,o);t.add(B);const r=new h;t.add(r);const e=new p({canvas:b});function s(){n.width=window.innerWidth,n.height=window.innerHeight,e.setSize(n.width,n.height),e.setPixelRatio(Math.min(window.devicePixelRatio,2)),o.uniforms.uResolution.value.set(n.width,n.height)}const F=new w;let i=0;const z=30,l=()=>{if(T()){const c=F.getElapsedTime(),a=new Date().getTime();a-i>=1e3/z&&(o.uniforms.uTime.value=c,e.render(t,r),i=a)}window.requestAnimationFrame(l)};s();l();window.addEventListener("resize",s);
+}`;const y=document.querySelector(".myeffect-webgl"),n={width:window.innerWidth,height:window.innerHeight},t=new v,o=new f({vertexShader:x,fragmentShader:g,uniforms:{uTime:{value:0},uResolution:{value:new m(n.width,n.height)}}}),T=new u(2,2),R=new d(T,o);t.add(R);const r=new h;t.add(r);const e=new p({canvas:y});function s(){n.width=window.innerWidth,n.height=window.innerHeight,e.setSize(n.width,n.height),e.setPixelRatio(Math.min(window.devicePixelRatio,2)),o.uniforms.uResolution.value.set(n.width,n.height)}const b=new w;let i=0;const B=30,l=()=>{const c=b.getElapsedTime(),a=new Date().getTime();a-i>=1e3/B&&(o.uniforms.uTime.value=c,e.render(t,r),i=a),window.requestAnimationFrame(l)};s();l();window.addEventListener("resize",s);

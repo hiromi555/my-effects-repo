@@ -4,16 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Effect7</title>
-    <script type="module" crossorigin src="/my-effects-repo/assets/effect7-CIspe6cf.js"></script>
+    <script type="module" crossorigin src="/my-effects-repo/assets/effect7-B-cvxC6y.js"></script>
     <link rel="modulepreload" crossorigin href="/my-effects-repo/assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="/my-effects-repo/assets/three.module-BS1B3NZB.js">
     <link rel="modulepreload" crossorigin href="/my-effects-repo/assets/index-DDlvirwQ.js">
     <link rel="modulepreload" crossorigin href="/my-effects-repo/assets/GLTFLoader-C6mNuhKw.js">
-    <link rel="modulepreload" crossorigin href="/my-effects-repo/assets/scrollObserver-BS9xrVi3.js">
   </head>
   <style>
   body{
-    min-height:200vh;
+    overflow: hidden;
         }
 
         .myeffect-webgl {
@@ -29,13 +28,6 @@
             cursor: pointer;
             -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
         }
-        .myeffect-target-class{
-            position:absolute;
-            top:5%;
-            left:0;
-            width:100%;
-        }
-
         .myeffect-text-class-bottom{
             margin:0;
             padding:0 20px;
@@ -57,9 +49,6 @@
             font-size: 0.7em;
         }
 
-        .effect-hidden .myeffect-webgl, .effect-hidden .myeffect-text-class-bottom{
-            display:none;
-        }
         .back-link {
         position: absolute;
         top: 20px;
@@ -83,11 +72,7 @@
   </style>
   <body>
        <a href="../../index.html" class="back-link">← Gallery</a>
-        <div class="myeffect-target-class"></div>
         <canvas class="myeffect-webgl"></canvas>
-        <div class="myeffect-text-class-bottom" style="display: none;">
-            <p class="info">スクロールで表示を消す</p>
-        </div>
 
   </body>
 </html>

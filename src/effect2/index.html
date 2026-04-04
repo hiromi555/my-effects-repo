@@ -4,14 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Effect2</title>
-    <script type="module" crossorigin src="/my-effects-repo/assets/effect2-BpOkpMHh.js"></script>
+    <script type="module" crossorigin src="/my-effects-repo/assets/effect2-Q0x6I_Bq.js"></script>
     <link rel="modulepreload" crossorigin href="/my-effects-repo/assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="/my-effects-repo/assets/three.module-BS1B3NZB.js">
-    <link rel="modulepreload" crossorigin href="/my-effects-repo/assets/scrollObserver-BS9xrVi3.js">
   </head>
   <style>
        body{
-            min-height:200vh;
+            overflow: hidden;
         }
         .myeffect-webgl {
             position: fixed;
@@ -28,12 +27,6 @@
             -webkit-user-select: none;
             -moz-user-select: none;
             -ms-user-select: none;
-        }
-        .myeffect-target-class{
-            position:absolute;
-            top:0;
-            left:0;
-            width:100%;
         }
         .myeffect-text-class{
             display:none;
@@ -68,9 +61,6 @@
         .myeffect-text-hidden {
             display: none;
         }
-        .effect-hidden .myeffect-webgl, .effect-hidden .myeffect-text-class{
-            display:none;
-        }
         .back-link {
         position: absolute;
         top: 20px;
@@ -94,11 +84,10 @@
   </style>
   <body>
     <a href="../../index.html" class="back-link">← Gallery</a>
-    <div class="myeffect-target-class"></div>
     <canvas class="myeffect-webgl"></canvas>
     <div class="myeffect-text-class">
         <p class="title">窓越しの雨</p>
-        <p class="info">画面タッチで鮮明に<br>スクロールで消去</p>
+        <p class="info">画面タッチで鮮明に</p>
     </div>
   </body>
 </html>

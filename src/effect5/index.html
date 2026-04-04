@@ -4,14 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Effect5</title>
-    <script type="module" crossorigin src="/my-effects-repo/assets/effect5-8l84-jSC.js"></script>
+    <script type="module" crossorigin src="/my-effects-repo/assets/effect5-v2HjbxhT.js"></script>
     <link rel="modulepreload" crossorigin href="/my-effects-repo/assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="/my-effects-repo/assets/three.module-BS1B3NZB.js">
-    <link rel="modulepreload" crossorigin href="/my-effects-repo/assets/scrollObserver-BS9xrVi3.js">
   </head>
   <style>
     body{
-    min-height:200vh;
+    overflow: hidden;
         }
 
         .myeffect-webgl {
@@ -21,15 +20,6 @@
             outline: none;
             box-sizing: border-box;
             z-index:1000;
-        }
-        .myeffect-target-class{
-            position:absolute;
-            top:5%;
-            left:0;
-            width:100%;
-        }
-        .effect-hidden .myeffect-webgl{
-            display:none;
         }
         .back-link {
         position: absolute;
@@ -54,7 +44,6 @@
   </style>
   <body>
     <a href="../../index.html" class="back-link">← Gallery</a>
-    <div class="myeffect-target-class"></div>
     <canvas class="myeffect-webgl"></canvas>
   </body>
 </html>

@@ -4,15 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Effect6</title>
-    <script type="module" crossorigin src="/my-effects-repo/assets/effect6-D0nJrNOr.js"></script>
+    <script type="module" crossorigin src="/my-effects-repo/assets/effect6-D_SrehbS.js"></script>
     <link rel="modulepreload" crossorigin href="/my-effects-repo/assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="/my-effects-repo/assets/three.module-BS1B3NZB.js">
     <link rel="modulepreload" crossorigin href="/my-effects-repo/assets/index-DDlvirwQ.js">
-    <link rel="modulepreload" crossorigin href="/my-effects-repo/assets/scrollObserver-BS9xrVi3.js">
   </head>
   <style>
   body{
-    min-height:200vh;
+    overflow: hidden;
         }
 
         .myeffect-webgl {
@@ -23,15 +22,6 @@
             box-sizing: border-box;
             z-index:1000;
             pointer-events: none;
-        }
-        .myeffect-target-class{
-            position:absolute;
-            bottom:0;
-            left:0;
-            width:100%;
-        }
-        .effect-hidden .myeffect-webgl{
-            display:none;
         }
         .myeffect-pointer {
             cursor: pointer;
@@ -61,6 +51,5 @@
   <body>
     <a href="../../index.html" class="back-link">← Gallery</a>
     <canvas class="myeffect-webgl"></canvas>
-    <div class="myeffect-target-class"></div>
   </body>
 </html>
