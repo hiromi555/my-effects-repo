@@ -1,12 +1,9 @@
 import * as THREE from 'three'
 import vertexShader from './vertex.glsl'
 import fragmentShader from './fragment.glsl'
-import { setupScrollObserver } from '../utils/scrollObserver';
 import bgUrl from './bg.jpg?url';
 
 const textContainer = document.querySelector('.myeffect-text-class');
-//オブザーバー
-const getIsIntersecting = setupScrollObserver('.myeffect-target-class');
 const canvas = document.querySelector('.myeffect-webgl')
 const sizes = {
     width: window.innerWidth,
@@ -122,12 +119,10 @@ function resetExpiredDrawPositions(elapsedTime) {
 }
 const clock = new THREE.Clock()
 const tick = () =>{
-    if (getIsIntersecting()){
-        const elapsedTime = clock.getElapsedTime()
-        material.uniforms.uTime.value = elapsedTime
-        if(drawCount>0) resetExpiredDrawPositions(elapsedTime)
-        renderer.render(scene, camera)
-    }
+    const elapsedTime = clock.getElapsedTime()
+    material.uniforms.uTime.value = elapsedTime
+    if(drawCount>0) resetExpiredDrawPositions(elapsedTime)
+    renderer.render(scene, camera)
     window.requestAnimationFrame(tick)
 }
 handleResize()

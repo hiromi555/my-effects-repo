@@ -7,7 +7,7 @@
   </head>
   <style>
      body{
-    min-height:200vh;
+    overflow: hidden;
         }
 
         #myeffect-webgl canvas{
@@ -33,12 +33,6 @@
             align-items: center;
         }
 
-        .myeffect-target-class{
-            position:absolute;
-            top:5%;
-            left:0;
-            width:100%;
-        }
         .myeffect-text-class{
             display:none;
             margin:0;
@@ -72,9 +66,6 @@
         .myeffect-text-hidden {
             display: none;
         }
-        .effect-hidden #myeffect-webgl, .effect-hidden .myeffect-text-class{
-            display:none;
-        }
         .back-link {
         position: absolute;
         top: 20px;
@@ -98,11 +89,10 @@
   </style>
   <body>
     <a href="../../index.html" class="back-link">← Gallery</a>
-  <div class="myeffect-target-class"></div>
     <div id="myeffect-webgl"></div>
     <div class="myeffect-text-class">
         <p class="title">打ち上げ花火</p>
-        <p class="info">画面タッチで打ち上げ<br>スクロールで投稿を表示</p>
+        <p class="info">画面タッチで打ち上げ</p>
     </div>
     <script type="module" src="/src/effect3/main.js"></script>
   </body>

@@ -4,7 +4,6 @@ import vertexShader from './vertex.glsl'
 import fragmentShader from './fragment.glsl'
 import vertexShader2 from './vertex2.glsl'
 import fragmentShader2 from './fragment2.glsl'
-import { setupScrollObserver2 } from '../utils/scrollObserver'
 import fUrl from './f.png?url';
 // Canvas
 const c = document.createElement('canvas');
@@ -87,13 +86,6 @@ const material = new THREE.ShaderMaterial({
 })
 const particles = new THREE.Points(geometry, material)
 scene.add(particles)
-// スクロールイベント
-window.addEventListener("scroll", () => {
-    const scrollY = window.scrollY;
-    particles.position.z = plane.position.z = -scrollY / sizes.height;
-    particles.rotation.y = plane.rotation.y = -scrollY / sizes.height;
-});
-
 // 3Dパーティクル設定
 const geometry2 = new THREE.BufferGeometry()
 const count = 500;
@@ -212,10 +204,7 @@ const startRendering = () => {
 const stopRendering = () => {
     renderer.setAnimationLoop(null);  // レンダリングループ停止
 };
-setupScrollObserver2('.myeffect-target-class', startRendering, stopRendering);
+startRendering();
 
 handleResize()
-//tick()
 window.addEventListener('resize', handleResize)
-//リロード時にスクロール位置を自動的に復元することを防ぐ
-window.history.scrollRestoration = 'manual';

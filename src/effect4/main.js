@@ -5,7 +5,6 @@ import fragmentShader from './fragment.glsl'
 import { setupSizes, setupScene, setupCamera, setupRenderer} from '../utils/setup.js';
 import { updateModel } from '../utils/modelHelper.js';
 import { createRaycaster } from '../utils/raycasterHelper.js';
-import { setupScrollObserver } from '../utils/scrollObserver';
 import bg2Url from './bg2.jpg?url';
 import bphoneUrl from './phone.glb?url';
 
@@ -23,7 +22,7 @@ context.textBaseline = 'middle';
 context.fillText('画面タップで', canvas.width / 2, canvas.height / 4.25);
 context.fillText('スクリーンセーバーを', canvas.width / 2, canvas.height / 2.5);
 context.fillText('切り替え', canvas.width / 2, canvas.height / 1.8);
-context.fillText('スクロールで消去', canvas.width / 2, canvas.height / 1.25);
+context.fillText('タップで切り替え', canvas.width / 2, canvas.height / 1.25);
 const messageTexture = new THREE.CanvasTexture(canvas);
 
 //モデルのサイズの基準点
@@ -31,8 +30,6 @@ const MAX_SCALE_WIDTH = 600;
 
 const textureLoader = new THREE.TextureLoader()
 const effect4Texture = textureLoader.load(bg2Url)
-//オブサーバー
-const getIsIntersecting = setupScrollObserver('.myeffect-target-class');
 //セットアップ
 const sizes = setupSizes(MAX_SCALE_WIDTH);
 const { scene, renderer } = setupScene("canvas.myeffect-webgl");
@@ -106,9 +103,7 @@ const clock = new THREE.Clock()
 function tick() {
   const elapsedTime = clock.getElapsedTime()
   shaderMaterial.uniforms.uTime.value = elapsedTime
-  if (getIsIntersecting()) {
-    renderer.render(scene, camera);
-  }
+  renderer.render(scene, camera);
   window.requestAnimationFrame(tick)
 }
 

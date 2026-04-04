@@ -1,7 +1,5 @@
 import p5 from 'p5'
-import { setupScrollObserver } from '../utils/scrollObserver';
 
-const getIsIntersecting = setupScrollObserver('.myeffect-target-class');
 const textContainer = document.querySelector('.myeffect-text-class');
 window.addEventListener("load", showTextContainer)
 
@@ -71,17 +69,13 @@ const sketch = (p) => {
         canvasElement.addEventListener('touchend', handleTouchEnd);
       };
       p.draw = () => {
-            if(getIsIntersecting()){
-                p.background(0, 0, 0, 255);
-                for (let i = 0; i < fireworks.length; i++) {
-                fireworks[i].update();
-                fireworks[i].display();
-                    if (fireworks[i].done()) {
-                        fireworks.splice(i, 1);
-                    }
+            p.background(0, 0, 0, 255);
+            for (let i = 0; i < fireworks.length; i++) {
+            fireworks[i].update();
+            fireworks[i].display();
+                if (fireworks[i].done()) {
+                    fireworks.splice(i, 1);
                 }
-            }else {
-                p.clear();
             }
       };
       p.windowResized = () => {

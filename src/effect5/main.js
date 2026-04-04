@@ -1,9 +1,6 @@
 import * as THREE from 'three';
 import vertexShader from './vertex.glsl';
 import fragmentShader from './fragment.glsl';
-import { setupScrollObserver } from '../utils/scrollObserver';
-const getIsIntersecting = setupScrollObserver('.myeffect-target-class');
-
 const canvas = document.querySelector('.myeffect-webgl')
 //Sizes
 const sizes = {
@@ -40,15 +37,13 @@ let lastTime = 0;
 const fps = 30;
 
 const tick = () => {
-    if (getIsIntersecting()) {
-        const elapsedTime = clock.getElapsedTime();
-        const currentTime = new Date().getTime();
+    const elapsedTime = clock.getElapsedTime();
+    const currentTime = new Date().getTime();
 
-        if (currentTime - lastTime >= 1000 / fps) {
-            material.uniforms.uTime.value = elapsedTime;
-            renderer.render(scene, camera);
-            lastTime = currentTime;
-        }
+    if (currentTime - lastTime >= 1000 / fps) {
+        material.uniforms.uTime.value = elapsedTime;
+        renderer.render(scene, camera);
+        lastTime = currentTime;
     }
     window.requestAnimationFrame(tick);
 }

@@ -7,7 +7,7 @@
   </head>
   <style>
   body{
-    min-height:200vh;
+    overflow: hidden;
         }
 
         .myeffect-webgl {
@@ -23,13 +23,6 @@
             cursor: pointer;
             -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
         }
-        .myeffect-target-class{
-            position:absolute;
-            top:5%;
-            left:0;
-            width:100%;
-        }
-
         .myeffect-text-class-bottom{
             margin:0;
             padding:0 20px;
@@ -51,9 +44,6 @@
             font-size: 0.7em;
         }
 
-        .effect-hidden .myeffect-webgl, .effect-hidden .myeffect-text-class-bottom{
-            display:none;
-        }
         .back-link {
         position: absolute;
         top: 20px;
@@ -77,11 +67,7 @@
   </style>
   <body>
        <a href="../../index.html" class="back-link">← Gallery</a>
-        <div class="myeffect-target-class"></div>
         <canvas class="myeffect-webgl"></canvas>
-        <div class="myeffect-text-class-bottom" style="display: none;">
-            <p class="info">スクロールで表示を消す</p>
-        </div>
         <script type="module" src="/src/effect7/main.js"></script>
 
   </body>

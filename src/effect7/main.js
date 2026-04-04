@@ -3,26 +3,11 @@ import vertexShader from './vertex.glsl'
 import fragmentShader from './fragment.glsl'
 import gsap from 'gsap'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { setupScrollObserver2 } from '../utils/scrollObserver';
 import bakedUrl from './baked.jpg?url';
 import gostUrl from './gost.glb?url';
 import textUrl from './text.glb?url';
 
 
-
-const textContainer = document.querySelector('.myeffect-text-class-bottom');
-function hideTextContainer() {
-    if (textContainer) {
-        textContainer.style.display = 'none';
-    }
-}
-function showTextContainer() {
-    if (textContainer) {
-        textContainer.style.display = 'block';
-    }
-}
-window.addEventListener("DOMContentLoaded",showTextContainer)
-//window.addEventListener('scroll', hideTextContainer);
 
 const canvas = document.querySelector('.myeffect-webgl')
 const scene = new THREE.Scene()
@@ -161,7 +146,6 @@ gltfLoader.load(
                 }
                 if (gost && progress > 0.8) {
                     gost.visible = true;
-                    hideTextContainer()
                 }
             },
             onComplete:() => {
@@ -222,7 +206,7 @@ const startRendering = () => {
 const stopRendering = () => {
     renderer.setAnimationLoop(null);  // レンダリングループ停止
 };
-setupScrollObserver2('.myeffect-target-class', startRendering, stopRendering);
+startRendering();
 
 handleResize()
 window.addEventListener('resize', handleResize)
